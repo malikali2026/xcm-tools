@@ -29,7 +29,7 @@ class PeoplePolkadot<TApi, TRes, TSigner, TCustomChain extends string = never>
     if (
       scenario === 'ParaToPara' &&
       !destChain?.startsWith('AssetHub') &&
-      destChain !== 'Hydration'
+      !destChain?.startsWith('Hydration')
     ) {
       throw new ScenarioNotSupportedError(
         `Unable to use ${this.chain} for transfers to other Parachains.`

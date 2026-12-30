@@ -42,6 +42,23 @@ describe('PeoplePolkadot', () => {
     expect(transferPolkadotXcm).toHaveBeenCalledWith(input)
   })
 
+  it('should allow ParaToPara transfers to Hydration-based chains', async () => {
+    const input = {
+      scenario: 'ParaToPara',
+      destChain: 'HydrationPaseo'
+    } as TPolkadotXCMTransferOptions<unknown, unknown, unknown>
+    await chain.transferPolkadotXCM(input)
+    expect(transferPolkadotXcm).toHaveBeenCalledWith(input)
+  })
+
+  it('should still reject ParaToPara transfers to unrelated parachains', () => {
+    const input = {
+      scenario: 'ParaToPara',
+      destChain: 'Moonbeam'
+    } as TPolkadotXCMTransferOptions<unknown, unknown, unknown>
+    expect(() => chain.transferPolkadotXCM(input)).toThrow(ScenarioNotSupportedError)
+  })
+
   it('should use typeAndThen when scenario is not ParaToPara', async () => {
     const input = { scenario: 'ParaToRelay' } as TPolkadotXCMTransferOptions<
       unknown,
